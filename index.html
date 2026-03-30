@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री दिगंबर जैन मंदिर, छप्परवाला, करोल बाग, नई दिल्ली</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&family=Yatra+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <script src="script.js"></script>
+  <audio id="bellsAudio" src="temple_bell.mp3" preload="auto"></audio>
+  <audio id="mantraAudio" src="mantra.mpeg" loop></audio>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <svg class="om-symbol" viewBox="0 0 100 100" style="opacity: 1; animation: float 4s ease-in-out infinite;">
+            <defs>
+                <linearGradient id="omGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#c9a227"/>
+                    <stop offset="100%" style="stop-color:#e07b39"/>
+                </linearGradient>
+            </defs>
+            <text x="50" y="70" text-anchor="middle" fill="url(#omGradient)" font-size="60" font-family="serif">ॐ</text>
+        </svg>
+        <h1 class="font-yatra text-3xl md:text-4xl mb-4" style="color: var(--accent-gold);">श्री दिगंबर जैन मंदिर</h1>
+        <p class="text-lg mb-8" style="color: var(--fg-secondary);">छप्परवाला, करोल बाग, नई दिल्ली</p>
+        <button class="enter-btn" id="enterBtn" onclick="enterWebsite()">मंदिर जी में प्रवेश करें</button>
+    </div>
+
+    <!-- Background -->
+    <div class="devotional-bg"></div>
+    <div class="mandala-overlay"></div>
+    <div id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="nav hidden" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#home" class="font-yatra text-xl" style="color: var(--accent-gold);">श्री दिगंबर जैन मंदिर</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links flex gap-2" id="navLinks">
+                <a href="#home" class="nav-link">मुख्य पृष्ठ</a>
+                <a href="#about" class="nav-link">परिचय</a>
+                <a href="#mantra" class="nav-link">नमोकार मंत्र</a>
+                <a href="#pratima" class="nav-link">चित्र दीर्घा</a>
+                <a href="#pratima" class="nav-link">जीर्णोद्धार की तस्वीरें</a>
+                <a href="#schedule" class="nav-link">दैनिक कार्यक्रम</a>
+                <a href="#donate" class="nav-link">दान करें</a>
+                <a href="#contact" class="nav-link">संपर्क</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Audio Controls -->
+    <div class="audio-control hidden" id="audioControl">
+        <button class="audio-btn" id="muteBtn" onclick="toggleMute()" title="ध्वनि चालू/बंद">
+            <svg id="soundOnIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="soundOffIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <main id="mainContent" style="display: none;">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <svg class="om-symbol" viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="omGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#c9a227"/>
+                        <stop offset="100%" style="stop-color:#e07b39"/>
+                    </linearGradient>
+                </defs>
+                <text x="50" y="70" text-anchor="middle" fill="url(#omGradient2)" font-size="60" font-family="serif">ॐ</text>
+            </svg>
+            <h1 class="hero-title font-yatra">श्री दिगंबर जैन मंदिर</h1>
+            <p class="hero-subtitle">छप्परवाला, करोल बाग, नई दिल्ली</p>
+            <p class="hero-subtitle mt-4">जय जिनेंद्र! आपका स्वागत है।</p>
+            
+            <div class="mt-12 flex gap-4 flex-wrap justify-center" style="animation: fadeInUp 1s ease 0.6s forwards; opacity: 0;">
+                <a href="#pratima" class="px-8 py-4 rounded-full font-semibold transition-all" style="background: linear-gradient(135deg, var(--accent-gold), var(--accent-saffron)); color: var(--bg-primary);">प्रतिमा जी दर्शन</a>
+                <a href="#donate" class="px-8 py-4 rounded-full font-semibold transition-all" style="background: #25D366; color: white;">दान करें</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title font-yatra reveal">मंदिर परिचय</h2>
+                <div class="decorative-border"></div>
+                <div class="grid md:grid-cols-2 gap-8 mt-8">
+                    <div class="card reveal">
+                        <h3 class="text-2xl font-semibold mb-4" style="color: var(--accent-gold);">इतिहास</h3>
+                        <p class="leading-relaxed" style="color: var(--fg-secondary);">
+                            करोल बाग जैन मंदिर जी लगभग 93 वर्ष प्राचीन, ऐतिहासिक परंतु आधुनिक शैली में निर्मित अत्यंत मनोरम भवन सहित एक विशाल परिसर में स्थित है। मंदिर जी में मूलनायक विराजित शांतिनाथ भगवान की प्रतिमा जी को आज से लगभग 90 वर्ष पूर्व लाला मूलचंद जी गोधा, प्रभुदयाल जी गोधा, मखनलाल - सुखनलाल जैन, बूरे मल - मोतीलाल जी, उमेदमल शिखरचंद जी पांड्या आदि महानुभावों द्वारा पहाड़ी धीरज जैन मंदिर जी से लाकर विराजमान किया।
+
+प्रतिमा जी के विराजमान होने के पश्चात् नित्य नए-नए अचिंत्य चमत्कार देखने को मिले, जैसे घंटों की ध्वनि सुनाई देना, देवों द्वारा कीर्तन करना इत्यादि।
+                        </p>
+                    </div>
+                    <div class="card reveal" style="animation-delay: 0.2s;">
+                        <h3 class="text-2xl font-semibold mb-4" style="color: var(--accent-gold);">विशेषताएँ</h3>
+                        <ul class="space-y-3" style="color: var(--fg-secondary);">
+                            <li class="flex items-start gap-3"><span style="color: var(--accent-gold);">✦</span><span>जनमानस में इस मंदिर के प्रति श्रद्धा इतनी प्रगाढ़ है कि किसी रोग की स्थिति में लोग यहाँ की कुंडी सांकलों के ऊपर जमी हुई धूल मिट्टी को ले जाकर पानी में घोलकर पीकर आरोग्यता को प्राप्त हो सकते हैं।</span></li>
+                            <li class="flex items-start gap-3"><span style="color: var(--accent-gold);">✦</span><span>आज से लगभग 50 वर्ष पूर्व इसी मंदिर परिसर में एक प्राइमरी स्कूल की स्थापना की गई थी। इस विद्यालय का शैक्षणिक स्तर इतना उच्च था कि आसपास के लोग अपने बच्चों का यहाँ प्रवेश कराकर स्वयं को गौरवान्वित महसूस करते थे। यहाँ से पढ़कर अनेक विद्यार्थी आईएएस, आईपीएस, डॉक्टर, इंजीनियर, सीए, राजनेता आदि बनकर समाज एवं देश की सेवा में लगे हुए हैं। आज यह विद्यालय विकसित होकर मिडिल स्तर तक पहुँच चुका है, जिसमें लगभग 300 बालक-बालिकाएँ शिक्षारत हैं।</span></li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Namokar Mantra Section -->
+        <section id="mantra" class="section" style="background: rgba(0,0,0,0.3);">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="section-title font-yatra reveal">णमोकार महामंत्र</h2>
+                <div class="decorative-border"></div>
+                <div class="card reveal mt-8">
+                    <div class="mantra-text" id="mantraText">
+                        <p class="mantra-line" style="animation-delay: 0.1s;">णमो अरिहंताणं</p>
+                        <p class="mantra-line" style="animation-delay: 0.2s;">णमो सिद्धाणं</p>
+                        <p class="mantra-line" style="animation-delay: 0.3s;">णमो आयरियाणं</p>
+                        <p class="mantra-line" style="animation-delay: 0.4s;">णमो उवज्झायाणं</p>
+                        <p class="mantra-line" style="animation-delay: 0.5s;">णमो लोए सव्व साहूणं</p>
+                        <p class="mantra-line" style="animation-delay: 0.6s;">एसो पंच णमोक्कारो</p>
+                        <p class="mantra-line" style="animation-delay: 0.7s;">सव्व पावप्पणासणो</p>
+                        <p class="mantra-line" style="animation-delay: 0.8s;">मंगलाणं च सव्वेसिं</p>
+                        <p class="mantra-line" style="animation-delay: 0.9s;">पढमं हवइ मंगलं</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pratima Ji Section -->
+        <section id="pratima" class="section">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title font-yatra reveal">चित्र दीर्घा</h2>
+                <div class="decorative-border"></div>
+                
+                <div class="pratima-container">
+
+  <!-- LEFT COLUMN -->
+  <div class="pratima-column">
+    <div class="card pratima-card"><img src="entrance_0.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="poster.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="entrance_1.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="entrance_2.jpeg" class="pratima-img"></div>
+  </div>
+
+  <!-- MIDDLE COLUMN -->
+  <div class="pratima-column">
+    <div class="card pratima-card"><img src="entrance_3.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="bookshelf.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="aadinath_bhagwan.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="aadinath_bhagwan2.jpeg" class="pratima-img"></div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="pratima-column">
+    <div class="card pratima-card"><img src="shantinath_bhagwan.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="mahavir_bhagwan.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="munisuvranath_bhagwan.jpeg" class="pratima-img"></div>
+    <div class="card pratima-card"><img src="up12.jpeg" class="pratima-img"></div>
+  </div>
+
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before vs After Section -->
+        <section id="renovation" class="section">
+  <div class="max-w-5xl mx-auto">
+
+    <h2 class="section-title font-yatra">मंदिर जी का जीर्णोद्धार (2018)</h2>
+    <div class="decorative-border"></div>
+
+    <!-- 1 -->
+    <div class="compare-container">
+      <img src="after1.jpg" class="compare-img">
+      <div class="compare-overlay">
+        <img src="before1.jpg" class="compare-img">
+      </div>
+      <div class="compare-line"><div class="compare-handle"></div></div>
+      <span class="label before-label">Before</span>
+      <span class="label after-label">After</span>
+    </div>
+
+    <!-- 2 -->
+    <div class="compare-container">
+      <img src="after2.jpg" class="compare-img">
+      <div class="compare-overlay">
+        <img src="before2.jpg" class="compare-img">
+      </div>
+      <div class="compare-line"><div class="compare-handle"></div></div>
+      <span class="label before-label">Before</span>
+      <span class="label after-label">After</span>
+    </div>
+
+    <!-- 3, 4, 5 same way -->
+
+  </div>
+</section>
+
+        <!-- Schedule Section -->
+        <section id="schedule" class="section">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="section-title font-yatra reveal">दैनिक कार्यक्रम</h2>
+                <div class="decorative-border"></div>
+                <div class="card reveal mt-8 overflow-x-auto">
+                    <table class="schedule-table">
+                        <thead><tr><th>समय</th><th>कार्यक्रम</th></tr></thead>
+                        <tbody>
+                            <tr><td>05:00 AM</td><td>मंदिर खुलने का समय</td></tr>
+                            <tr><td>05:30 AM</td><td>मंगल आरती</td></tr>
+                            <tr><td>06:00 AM</td><td>अभिषेक पूजा</td></tr>
+                            <tr><td>08:00 AM - 12:00 PM</td><td>दर्शन एवं पूजन</td></tr>
+                            <tr><td>04:00 PM</td><td>मंदिर पुनः खुलना</td></tr>
+                            <tr><td>06:00 PM</td><td>संध्या आरती</td></tr>
+                            <tr><td>08:00 PM</td><td>मंदिर बंद</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Section (NEW) -->
+        <section id="donate" class="section" style="background: linear-gradient(180deg, rgba(37, 211, 102, 0.05), rgba(0,0,0,0.3));">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="section-title font-yatra reveal">दान करें</h2>
+                <div class="decorative-border"></div>
+                
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <!-- Info Card -->
+                    <div class="card reveal" style="border-color: #25D366;">
+                        <h3 class="text-2xl font-semibold mb-4" style="color: #25D366;">दान का महत्व</h3>
+                        <p class="leading-relaxed mb-4" style="color: var(--fg-secondary);">
+                            जैन धर्म में दान का विशेष महत्व है। आपका दान मंदिर के सेवा कार्यों, 
+                            अन्नदान, विद्या-दान और धर्म प्रचार में उपयोग होगा।
+                        </p>
+                        <div class="p-4 rounded-lg mb-4" style="background: rgba(37, 211, 102, 0.1); border: 1px dashed #25D366;">
+                            <p class="font-semibold" style="color: var(--fg-primary);">दान के प्रकार:</p>
+                            <ul class="mt-2 space-y-1 text-sm" style="color: var(--fg-secondary);">
+                                <li>• अन्नदान (भोजन वितरण)</li>
+                                <li>• औषधि दान (चिकित्सा सहायता)</li>
+                                <li>• विद्या दान (शिक्षा)</li>
+                                <li>• मंदिर सेवा कार्य</li>
+                            </ul>
+                        </div>
+                        <p class="text-sm" style="color: var(--fg-secondary);">
+                            <strong style="color: #25D366;">नोट:</strong> फॉर्म भरने के बाद आपका संदेश सीधे मंदिर प्रबंधक के पास भेजा जाएगा।
+                        </p>
+                    </div>
+
+                    <!-- Donation Form -->
+                    <div class="card reveal" style="animation-delay: 0.2s;">
+                        <h3 class="text-xl font-semibold mb-6" style="color: var(--accent-gold);">दान फॉर्म</h3>
+                        <form class="donation-form" onsubmit="sendDonation(event)">
+                            <div class="form-group">
+                                <label class="form-label">आपका नाम</label>
+                                <input type="text" id="donorName" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">मोबाइल नंबर</label>
+                                <input type="tel" id="donorPhone" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">दान का प्रकार / राशि</label>
+                                <input type="text" id="donationAmount" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">संदेश (वैकल्पिक)</label>
+                                <textarea id="donationMessage" class="form-textarea" ></textarea>
+                            </div>
+                            
+                            <button type="submit" class="send-btn">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                                व्हाट्सएप्प पर भेजें
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="section-title font-yatra reveal">संपर्क</h2>
+                <div class="decorative-border"></div>
+                
+                <div class="card reveal mt-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-6" style="color: var(--accent-gold);">मंदिर का पता</h3>
+                            <div class="space-y-4" style="color: var(--fg-secondary);">
+                                <div class="flex items-start gap-3">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-gold); flex-shrink: 0; margin-top: 2px;">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <div>
+                                        <p class="font-semibold" style="color: var(--fg-primary);">श्री दिगंबर जैन मंदिर</p>
+                                        <p>छप्परवाला, करोल बाग</p>
+                                        <p>नई दिल्ली - 110005</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.3507327061106!2d77.19416507409505!3d28.64921518332552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd619a58457b%3A0x4fc2db68929b249a!2sShree%20Digambar%20Jain%20Mandir%2C%20Chhapparwala%2C%20Karol%20Bagh!5e0!3m2!1sen!2sin!4v1774760229112!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="max-w-4xl mx-auto">
+                <div class="decorative-border"></div>
+                <p class="mt-4 text-sm" style="color: var(--fg-secondary);">
+                    © 2025 श्री दिगंबर जैन मंदिर, छप्परवाला, करोल बाग, नई दिल्ली। सर्वाधिकार सुरक्षित।
+                </p>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
